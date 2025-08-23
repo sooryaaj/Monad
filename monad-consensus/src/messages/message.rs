@@ -86,12 +86,14 @@ where
         cert_keypair: &SignatureCollectionKeyPairType<SCT>,
         timeout: TimeoutInfo,
         high_extend: HighExtend<ST, SCT, EPT>,
+        should_vote: bool,
         last_round_certificate: Option<RoundCertificate<ST, SCT, EPT>>,
     ) -> Self {
         TimeoutMessage(Timeout::new(
             cert_keypair,
             timeout,
             high_extend,
+            should_vote,
             last_round_certificate,
         ))
     }
@@ -232,7 +234,7 @@ mod tests {
         };
 
         let msg: TimeoutMessage<SignatureType, SignatureCollectionType, ExecutionProtocolType> =
-            TimeoutMessage::new(&key, timeout, HighExtend::Qc(genesis_qc), None);
+            TimeoutMessage::new(&key, timeout, HighExtend::Qc(genesis_qc), true, None);
 
         let b = alloy_rlp::encode(msg);
         let c: TimeoutMessage<SignatureType, SignatureCollectionType, ExecutionProtocolType> =
@@ -260,7 +262,7 @@ mod tests {
         };
 
         let msg: TimeoutMessage<MockSigType, MockSignatureCollectionType, ExecutionProtocolType> =
-            TimeoutMessage::new(&key, timeout, HighExtend::Qc(genesis_qc), None);
+            TimeoutMessage::new(&key, timeout, HighExtend::Qc(genesis_qc), true, None);
 
         let b = alloy_rlp::encode(msg);
         let c: TimeoutMessage<MockSigType, MockSignatureCollectionType, ExecutionProtocolType> =
